@@ -1,16 +1,22 @@
-import { View, type ViewProps } from 'react-native';
+import { useTheme } from "@/hooks/useTheme";
+import {
+  SafeAreaView,
+  type SafeAreaViewProps,
+} from "react-native-safe-area-context";
 
-import { ThemeColor } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
-
-export type ThemedViewProps = ViewProps & {
-  lightColor?: string;
-  darkColor?: string;
-  type?: ThemeColor;
+export type ThemedViewProps = SafeAreaViewProps & {
+  isTabVisible?: boolean;
 };
 
-export function ThemedView({ style, lightColor, darkColor, type, ...otherProps }: ThemedViewProps) {
-  const theme = useTheme();
+export function ThemedView({
+  style,
+  isTabVisible,
+  ...otherProps
+}: ThemedViewProps) {
+  const { colors } = useTheme();
+  const backgroundColor = colors.base
+  ;
 
-  return <View style={[{ backgroundColor: theme[type ?? 'background'] }, style]} {...otherProps} />;
+  return <SafeAreaView style={{ flex: 1, backgroundColor }}>
+    </SafeAreaView>
 }
